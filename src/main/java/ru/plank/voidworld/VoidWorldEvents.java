@@ -4,13 +4,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 
 /**
  * Creates the initial one-block-wide support column for a player entering
- * a newly created Void World. The column is deliberately not a platform.
+ * a newly created Void World. This is an early prototype; vertical-only
+ * world generation is not implemented yet.
  */
 public final class VoidWorldEvents {
     private static final String INITIALIZED_KEY = "voidworld_initial_column";
@@ -29,7 +30,6 @@ public final class VoidWorldEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-
         if (player.getPersistentData().getBoolean(INITIALIZED_KEY)) {
             return;
         }
