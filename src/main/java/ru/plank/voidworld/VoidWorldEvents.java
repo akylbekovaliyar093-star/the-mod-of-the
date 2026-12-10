@@ -30,14 +30,14 @@ public final class VoidWorldEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        if (player.getPersistentData().getBoolean(INITIALIZED_KEY)) {
+        if (player.getPersistentData().getBoolean(INITIALIZED_KEY).orElse(false)) {
             return;
         }
 
         int x = player.blockPosition().getX();
         int z = player.blockPosition().getZ();
         int spawnY = 128;
-        int bottomY = level.getMinBuildHeight();
+        int bottomY = level.getMinY();
 
         for (int y = bottomY; y < spawnY; y++) {
             level.setBlock(new BlockPos(x, y, z), Blocks.STONE.defaultBlockState(), 3);
