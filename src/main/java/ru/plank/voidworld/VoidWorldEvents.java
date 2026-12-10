@@ -4,9 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 
 /**
  * Creates the initial one-block-wide support column for a player entering
@@ -19,10 +17,9 @@ public final class VoidWorldEvents {
     private VoidWorldEvents() {}
 
     public static void register() {
-        MinecraftForge.EVENT_BUS.register(VoidWorldEvents.class);
+        PlayerEvent.PlayerLoggedInEvent.BUS.addListener(VoidWorldEvents::onPlayerLogin);
     }
 
-    @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
